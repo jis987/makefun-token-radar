@@ -147,6 +147,20 @@ export interface RadarRow {
   maturity_multiplier: number;
   peer_multiple: number;
   early: boolean;
+  tier: RadarTier;
+}
+
+/**
+ * A reader's short-hand for a row's implied value, in three bands. The bands are wide on
+ * purpose: implied value is an estimate with real error bars, and a tier says "same order
+ * of magnitude" without pretending to a precision the model does not have.
+ */
+export type RadarTier = 'prime' | 'strong' | 'watch';
+
+export function tierFor(impliedValueUsd: number): RadarTier {
+  if (impliedValueUsd >= 100_000_000) return 'prime';
+  if (impliedValueUsd >= 10_000_000) return 'strong';
+  return 'watch';
 }
 
 /** One category's peer multiple, with the peer count that produced it. */
@@ -521,6 +535,7 @@ export function radarRow(row: BoardRow, early: boolean): RadarRow {
     maturity_multiplier: row.model.maturity_multiplier,
     peer_multiple: row.model.base_multiple,
     early,
+    tier: tierFor(row.implied_value_usd),
   };
 }
 
