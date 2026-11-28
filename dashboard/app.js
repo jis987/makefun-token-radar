@@ -260,6 +260,7 @@
         el('td', { class: 'num', text: String(r.rank) }),
         el('td', null, el('div', { class: 'name' },
           el('b', { text: r.name }),
+          el('span', { class: 'badge tier-' + (r.tier || 'watch'), text: r.tier || 'watch' }),
           r.early ? el('span', { class: 'badge', text: 'early radar' }) : null,
           el('span', { class: 'sub', text: (r.category || 'Other') + ' on ' + (r.chains && r.chains.length ? r.chains.slice(0, 2).join(', ') : 'an unnamed chain') })
         )),
